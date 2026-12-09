@@ -52,8 +52,8 @@
 
         <surefire-version>3.5.1</surefire-version>
 
-        <judo-meta-ui-version>1.1.0.20261206_041639_b8c9649c_develop</judo-meta-ui-version>
-        <judo-generator-commons-version>1.0.0.20261205_231438_c6c6a42f_develop</judo-generator-commons-version>
+        <judo-meta-ui-version>1.1.0.20261209_043125_6fa46ac2_develop</judo-meta-ui-version>
+        <judo-generator-commons-version>1.0.0.20261208_192036_76b5503e_develop</judo-generator-commons-version>
 
         <!-- Code Quality-->
         <sonar-maven-plugin-version>3.9.1.2184</sonar-maven-plugin-version>
