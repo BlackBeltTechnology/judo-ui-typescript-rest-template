@@ -186,8 +186,8 @@ interface JudoRestResponse<T = any> extends AxiosResponse {
 **Given** all generated Axios implementations
 **When** they make HTTP requests
 **Then** the following convention is followed:
-- `GET` is used only for: `~template`, `~principal`, `~meta`, `download`
-- `POST` is used for all other operations (CRUD, relation management, custom operations, range queries, export, upload)
+- `GET` is used only for: `~template`, `~principal`, `~meta`, `download`, and custom operations that are stateless and have no input (`UiAxiosHelper.isGetOperation`, same rule as the JAX-RS generator)
+- `POST` is used for all other operations (CRUD, relation management, other custom operations, range queries, export, upload)
 - This is because query parameters and signed identifiers are passed in headers/body, not URL params
 
 ### Feature: Response deserialization pattern

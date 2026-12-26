@@ -14,6 +14,15 @@
     <name>JUDO UI Typescript Rest Generator Axios</name>
     <description>JUDO UI Typescript Rest Generator Axios, helpers and templates</description>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.5.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
     <build>
         <plugins>
             <plugin>

@@ -64,7 +64,7 @@ operationName(): Promise<JudoRestResponse<void>>;
 ```
 
 **Scenario: Axios implementation**
-- HTTP method: `POST`
+- HTTP method: `GET` if the operation is stateless and has no input (`isGetOperation`), otherwise `POST`
 - Path: `<actorPath>/<OwnerType>/<operationName>`
 - Request body: serialized input (or `null` if no input)
 - Headers: `X-Judo-SignedIdentifier: owner.__signedIdentifier` (only if mapped/non-static)

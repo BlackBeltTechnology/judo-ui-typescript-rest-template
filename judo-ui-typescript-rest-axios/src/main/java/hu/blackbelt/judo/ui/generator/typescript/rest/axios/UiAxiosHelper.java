@@ -75,6 +75,14 @@ public class UiAxiosHelper extends StaticMethodValueResolver {
         return classTypeRestPath(classType, "") + "/" + operation.getName() + effectiveSuffix;
     }
 
+    /**
+     * Same rule as {@code OperationHelper.isStatelessAndHasNoInputParameter} of the JAX-RS generator: a stateless
+     * operation without input is a GET endpoint, every other operation is POST.
+     */
+    public static boolean isGetOperation(OperationType operation) {
+        return !operation.isIsStateful() && operation.getInput() == null;
+    }
+
     public static String stringConcat(String... strings) {
         StringBuilder concatenatedString = new StringBuilder();
         for (String str : strings) {
