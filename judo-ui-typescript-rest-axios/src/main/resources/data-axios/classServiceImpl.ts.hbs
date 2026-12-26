@@ -300,7 +300,7 @@ private readonly {{ firstToLower imp }}StoredSerializer = {{ imp }}StoredSeriali
     {{# if operation.input }}
     const input = target ? this.{{ firstToLower (classDataName operation.input.target "StoredSerializer") }}.serialize(target) : null;
     {{/ if }}
-    const { data, ...rest } = await this.axios.post(this.getPathForActor(path){{# if operation.input }}, input{{ else }}, undefined{{/ if }}{{# if operation.isMapped }}, {
+    const { data, ...rest } = await this.axios.{{# if (isGetOperation operation) }}get(this.getPathForActor(path){{ else }}post(this.getPathForActor(path){{# if operation.input }}, input{{ else }}, undefined{{/ if }}{{/ if }}{{# if operation.isMapped }}, {
       headers: {
         [X_JUDO_SIGNED_IDENTIFIER]: owner.__signedIdentifier!,
       },
@@ -372,7 +372,7 @@ private readonly {{ firstToLower imp }}StoredSerializer = {{ imp }}StoredSeriali
     {{# if operation.input }}
     const input = target ? this.{{ firstToLower (classDataName operation.input.target "Serializer") }}.serialize(target) : null;
     {{/ if }}
-    const { data, ...rest } = await this.axios.post(this.getPathForActor(path){{# if operation.input }}, input{{ else }}, undefined{{/ if }}{{# if operation.isMapped }}, {
+    const { data, ...rest } = await this.axios.{{# if (isGetOperation operation) }}get(this.getPathForActor(path){{ else }}post(this.getPathForActor(path){{# if operation.input }}, input{{ else }}, undefined{{/ if }}{{/ if }}{{# if operation.isMapped }}, {
       headers: {
         [X_JUDO_SIGNED_IDENTIFIER]: owner.__signedIdentifier!,
       },
