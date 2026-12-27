@@ -53,7 +53,7 @@ suite('Serialization Tests', () => {
             __identifier: 'id4',
             __signedIdentifier: 'ttt',
             name: 'bello',
-            born: new Date('2022-03-25'),
+            born: new Date(2022, 2, 25),
         },
     };
 
