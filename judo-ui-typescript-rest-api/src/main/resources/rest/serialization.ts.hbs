@@ -1,19 +1,27 @@
-import { format, parse } from 'date-fns';
+import { format, parse, parseISO } from 'date-fns';
 import type { SerializerUtil } from '../common/Serializer';
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * A date-only string is a calendar day, so it has to become local midnight. `new Date('2026-07-15')` is UTC midnight,
+ * which is the previous day west of Greenwich. Strings containing time are points in time.
+ */
+const parseDateString = (dateStr: string): Date => (DATE_ONLY.test(dateStr) ? parseISO(dateStr) : new Date(dateStr));
 
 export const uiDateToServiceDate = (date?: any | null): string | null => {
   if (date === undefined || date === null) {
     return null;
   }
 
-  const resolved: Date = typeof date === 'string' ? new Date(date) : date;
+  const resolved: Date = typeof date === 'string' ? parseDateString(date) : date;
 
   return format(resolved, 'yyyy-MM-dd')
 };
 
 export const serviceDateToUiDate = (dateStr?: any) => {
   if (typeof dateStr === 'string') {
-    return new Date(dateStr);
+    return parseDateString(dateStr);
   }
   return dateStr;
 };
