@@ -173,8 +173,16 @@ Generates per-type serializer classes that convert between TypeScript domain obj
 **Given** the `serialization.ts` singleton
 **When** the generator produces the file
 **Then** it contains:
-- `uiDateToServiceDate(date)` — formats to `yyyy-MM-dd` using `date-fns/format`
-- `serviceDateToUiDate(dateStr)` — parses string to `Date`
+- `uiDateToServiceDate(date)` — formats the local calendar day to `yyyy-MM-dd` using `date-fns/format`
+- `serviceDateToUiDate(dateStr)` — parses string to `Date`: `yyyy-MM-dd` becomes local midnight, strings containing time become points in time
 - `uiTimeToServiceTime(time)` — formats to `HH:mm:ss`
 - `serviceTimeToUiTime(timeStr)` — parses string to `Date` (handles both `HH:mm:ss` and `HH:mm:ss.SSS`)
 - `serializerUtil` object implementing `SerializerUtil` with timestamp handling via `toISOString()`
+
+### Feature: Dates do not depend on the time zone of the browser
+
+**Given** a date attribute with the value `2026-07-15`
+**And** a browser in any time zone
+**When** the value is deserialized and serialized again, any number of times
+**Then** the result is `2026-07-15`
+**And** the deserialized `Date` is `2026-07-15` in the time zone of the browser
