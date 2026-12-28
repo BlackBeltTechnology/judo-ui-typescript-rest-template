@@ -52,7 +52,7 @@
 
         <surefire-version>3.5.1</surefire-version>
 
-        <judo-meta-ui-version>1.1.0.20261227_152022_10899874_develop</judo-meta-ui-version>
+        <judo-meta-ui-version>1.1.0.20261228_085443_52f2c4bc_develop</judo-meta-ui-version>
         <judo-generator-commons-version>1.0.0.20261227_091210_59d6d990_develop</judo-generator-commons-version>
 
         <!-- Code Quality-->
