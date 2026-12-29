@@ -102,9 +102,9 @@ mvn clean install -DskipModules=true
 - **`judo-generator-commons`** 1.0.0.20251205 — generation framework (`StaticMethodValueResolver`, `@TemplateHelper`)
 - **Handlebars** 4.4.0 — template engine producing TypeScript
 - **Spring Expression Language** 5.0.0 — path/factory expressions in the template registries
-- **Lombok** 1.18.34 — boilerplate reduction in the Java helpers
+- **Lombok** 1.18.48 — boilerplate reduction in the Java helpers
 - **Maven 3.9.4** + Flatten plugin — CI-friendly `${revision}` versioning
-- **JaCoCo** 0.8.12 · **SonarQube** 3.9.1 · **Apache Felix Bundle Plugin** (OSGi packaging)
+- **JaCoCo** 0.8.16 · **SonarQube** 3.9.1 · **Apache Felix Bundle Plugin** (OSGi packaging)
 - **Vitest** — TypeScript test runner for the integration tests
 - **`frontend-maven-plugin`** — auto-installs Node.js 18.14.2 + pnpm 7.27.1 for the itest build
 
