@@ -4,4 +4,4 @@ Shared Java template helper for the TypeScript REST generators: naming of classe
 
 | File | Purpose |
 | --- | --- |
-| `UiCommonsHelper.java` | `@TemplateHelper` class `UiCommonsHelper`. `classDataName(ClassType, suffix)`, `serviceClassName`, `serviceRelationName`, `restParamName`, `firstToUpper`, `firstToLower`. Names split on `::` and segments are concatenated with no separator. `getXMIID` casts `eResource()` to `XMIResource` without a check, so other resource types fail the cast. |
+| `UiCommonsHelper.java` | `@TemplateHelper` class `UiCommonsHelper`. `classDataName(ClassType, suffix)`, `serviceClassName`, `serviceRelationName`, `restParamName`, `firstToUpper`, `firstToLower`. Class and relation names join all `::` segments; `restParamName` keeps only the last one, split on `.` and capitalised. `getXMIID` casts `eResource()` to `XMIResource` unchecked. |
