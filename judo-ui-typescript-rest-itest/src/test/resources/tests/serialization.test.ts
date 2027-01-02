@@ -81,4 +81,20 @@ suite('Serialization Tests', () => {
         const result = ViewGalaxyStoredSerializer.getInstance().deserialize(serialized);
         expect(result).toEqual(galaxy);
     });
+
+    test('Record version is kept in both directions', async () => {
+        const data = {
+            __identifier: 'id1',
+            __signedIdentifier: 'aaa',
+            __version: 3,
+            name: 'hello',
+            astronomer: { __identifier: 'id4', __signedIdentifier: 'ttt', __version: 1, name: 'bello' },
+            stars: [{ __identifier: 'id2', __signedIdentifier: 'ccc', __version: 0, name: 'yoo' }],
+        };
+        const read = ViewGalaxyStoredSerializer.getInstance().deserialize(data);
+        expect(read.__version).toBe(3);
+        expect(read.astronomer?.__version).toBe(1);
+        expect(read.stars?.[0].__version).toBe(0);
+        expect(ViewGalaxyStoredSerializer.getInstance().serialize(read)).toEqual(data);
+    });
 });
