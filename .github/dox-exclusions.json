@@ -1,0 +1,6 @@
+[
+  {
+    "path": "judo-ui-typescript-rest-itest/src/test/resources",
+    "reason": "Test data: input or expected output that tests read or compare"
+  }
+]
